@@ -18,6 +18,7 @@ var Utilities = { formatDate: function (d, tz, f) {
     .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
   return f === 'yyyy' ? p.year : p.year + '-' + p.month + '-' + p.day;
 } };
+window.ROWH = 'あかさたなはまやらわ';   // columnas del hiragana (usada en la bienvenida)
 var ScriptApp = { getProjectTriggers: function () { return []; } };
 
 // Al cargar la página: quitar avisos de Google y añadir copia en archivo
