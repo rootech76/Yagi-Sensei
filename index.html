@@ -238,7 +238,7 @@ let sMode='h',sGrp='b',sTimer=null,sCur=null,sVuelta=1;
 let LV=0,INTRO=true,festQ=[];
 const $=id=>document.getElementById(id);
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
-const run=(fn,...a)=>new Promise((res,rej)=>{try{res(window[fn](...a));}catch(e){rej(e);}});
+const run=(fn,...a)=>new Promise((res,rej)=>{const go=()=>{try{res(window[fn](...a));}catch(e){rej(e);}};document.readyState==='complete'?go():addEventListener('load',go);});
 const f1=s=>s.split('/')[0].trim();
 
 // ---------- etapas de aprendizaje ----------
