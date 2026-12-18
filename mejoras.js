@@ -1,4 +1,4 @@
-/* mejoras.js — Bloque A: bienvenida renovada.
+/* mejoras.js — Bloques A y B: bienvenida y pantalla de cada columna.
    Se carga al final de index.html, después de todos los demás scripts. */
 (function () {
   const S = (c, k) => `<span class="${k}">${c}</span>`;
@@ -58,4 +58,91 @@
   const _ipPrev = introPages;
   introPages = function () { return introM ? _ipPrev() : paginasBienvenida(); };
 
+  // =====================================================================
+  // BLOQUE B · Pantalla antes de cada columna
+  // =====================================================================
+
+  // Descripciones de las etapas 1–6 (aparecen al desbloquear y en la ruta)
+  STAGES[1].d = 'Con ゛ (tenten) cambia la consonante (か → が) y con ゜ (maru) は pasa a ぱ.';
+  STAGES[2].d = 'Un kana más ゃ ゅ ょ pequeño se lee en una sola sílaba: き + ゃ = きゃ (kya).';
+  STAGES[3].d = 'El segundo sistema de kana: los mismos sonidos con formas angulosas. Se usa para palabras extranjeras y nombres.';
+  STAGES[5].d = 'Los combinados en katakana, muy usados en palabras extranjeras: シャ, チュ, ジョ…';
+
+  // Explicación al empezar cada etapa de kana (primera columna de la etapa)
+  const LESB = [
+    '',
+    `<p>Dos marcas pequeñas cambian la consonante de algunos kana:</p>` +
+    `<p>• <b>゛</b> (<i>tenten</i>, «dos rayitas»): か → が (k → g), さ → ざ (s → z), た → だ (t → d), は → ば (h → b).</p>` +
+    `<p>• <b>゜</b> (<i>maru</i>, «circulito»): convierte は en ぱ (p).</p>` +
+    `<p>Se escriben arriba a la derecha del kana. Es el mismo kana con otro sonido, así que ya conoces la mitad. Truco: pon la mano en la garganta. Con g, z, d y b, vibra.</p>`,
+    `<p>Un kana que termina en «i» (き し ち に ひ み り, y también ぎ じ び ぴ) más <b>ゃ</b>, <b>ゅ</b> o <b>ょ</b> pequeños se lee <b>junto, en una sola sílaba</b>: き + ゃ = <b>きゃ</b> (<i>kya</i>). Los ゃ ゅ ょ se escriben más pequeños, abajo a la derecha.</p>` +
+    `<p><b>Error frecuente:</b> leer きゃ como «ki-ya». Compara: きゃ (<i>kya</i>, una sílaba) ≠ きや (<i>ki-ya</i>, dos sílabas).</p>`,
+    `<p>Ahora el <b>katakana</b>: tiene los <b>mismos sonidos</b> del hiragana. Solo cambia la forma, más angulosa y con trazos rectos. Se usa sobre todo para palabras de otros idiomas (コーヒー = café) y nombres extranjeros. También irás por columnas.</p>` +
+    `<p><b>Ojo:</b> algunos se parecen mucho, como シ (<i>shi</i>) y ツ (<i>tsu</i>), o ソ (<i>so</i>) y ン (<i>n</i>). Fíjate en la dirección de los trazos.</p>`,
+    `<p>Las mismas marcas <b>゛</b> y <b>゜</b> funcionan igual que en el hiragana: カ → ガ (k → g), ハ → バ (h → b) y ハ → パ (p).</p>`,
+    `<p>Funcionan igual que en el hiragana: un kana que termina en «i» más <b>ャ</b>, <b>ュ</b> o <b>ョ</b> pequeños, en una sola sílaba: シ + ャ = <b>シャ</b> (<i>sha</i>). Se usan mucho en palabras extranjeras.</p>` +
+    `<p>El katakana tiene además combinaciones para sonidos de otros idiomas (como ティ o ファ); esas no se practican aquí todavía.</p>`
+  ];
+
+  // Consejo «Ojo» por columna. h = texto en hiragana (se convierte a katakana si no hay k).
+  // k: undefined = mismo texto convertido a katakana · null = sin consejo en katakana · texto = versión propia.
+  const T = (h, k) => ({ h, k });
+  const TIPS = [
+    [ // básicas
+      T(`Las cinco vocales. Pronuncia cada una clara y corta, siempre igual. う (<i>u</i>) se dice con los labios menos redondeados que la «u» del español.`),
+      T(`Se leen como en español: «ca, qui, cu, que, co».`),
+      T(`し se dice <i>shi</i> (como «shh»), no «si». す (<i>su</i>) casi no se redondea y, a menudo, al final de una palabra se susurra (como en <i>desu</i>).`),
+      T(`ち se dice <i>chi</i> (como en «chico»). つ se dice <i>tsu</i>: una «t» y una «s» juntas, como en «tsunami». No existe en español: practica.`),
+      null,
+      T(`ふ (<i>fu</i>) no es la «f» española: se hace soplando suave, con los labios casi juntos. ひ (<i>hi</i>) es como una «ji» muy suave. は y ほ se parecen: ほ tiene un trazo más. Cuando は y へ son partículas se leen «wa» y «e»; lo veremos pronto.`,
+        `ふ (<i>fu</i>) no es la «f» española: se hace soplando suave, con los labios casi juntos. ひ (<i>hi</i>) es como una «ji» muy suave.`),
+      T(`ぬ (<i>nu</i>) y め (<i>me</i>) se parecen: ぬ termina con un bucle.`, null),
+      T(`Esta columna solo tiene 3 kana: や (<i>ya</i>), ゆ (<i>yu</i>), よ (<i>yo</i>). En el japonés moderno no hay <i>yi</i> ni <i>ye</i>.`),
+      T(`La r es suave, como en «pero». る termina con un bucle y ろ no.`, `La r es suave, como en «pero».`),
+      T(`を se escribe <i>wo</i> en romaji, pero se pronuncia «o». Solo se usa como partícula. ん (<i>n</i>) no lleva vocal: cierra la sílaba anterior, como en ほん (<i>hon</i>). ね, れ y わ se parecen: fíjate en el final del trazo.`,
+        `ヲ se escribe <i>wo</i> en romaji, pero se pronuncia «o». Se usa muy poco. ン (<i>n</i>) no lleva vocal: cierra la sílaba anterior, como en ホン (<i>hon</i>).`)
+    ],
+    [ // dakuten
+      T(`Suenan siempre como la «g» de «gato»: <i>gi</i> = «gui», <i>ge</i> = «gue».`),
+      T(`La <i>z</i> es sonora, como un zumbido de abeja («zzz»); no es la «z» del español, que en Venezuela suena como «s». じ (<i>ji</i>) suena como la «j» inglesa de «jeans», no como la jota.`),
+      T(`ぢ (<i>ji</i>) y づ (<i>zu</i>) suenan igual que じ y ず. Se usan muy poco, solo en algunas palabras.`),
+      null, null
+    ],
+    [ // combinados
+      T(`Una sola sílaba: <i>kya, kyu, kyo</i>, no «ki-ya».`),
+      T(`<i>sha, shu, sho</i> en una sílaba, con el sonido de «shh».`),
+      T(`<i>cha, chu, cho</i> se pronuncian como en español («chico»).`),
+      T(`にゃ (<i>nya</i>) suena como «ña»; にゅ, «ñu»; にょ, «ño».`),
+      null, null, null,
+      T(`<i>gya, gyu, gyo</i>: la «g» de «gato» seguida de «ya, yu, yo» muy rápido.`),
+      T(`<i>ja, ju, jo</i> suenan como la «j» inglesa de «jeans», no como la jota.`),
+      null, null
+    ]
+  ];
+
+  const SUBB = [
+    null,
+    ['か + ゛ → が', 'さ + ゛ → ざ', 'た + ゛ → だ', 'は + ゛ → ば', 'は + ゜ → ぱ'],
+    ['き + ゃ ゅ ょ', 'し + ゃ ゅ ょ', 'ち + ゃ ゅ ょ', 'に + ゃ ゅ ょ', 'ひ + ゃ ゅ ょ', 'み + ゃ ゅ ょ', 'り + ゃ ゅ ょ', 'ぎ + ゃ ゅ ょ', 'じ + ゃ ゅ ょ', 'び + ゃ ゅ ょ', 'ぴ + ゃ ゅ ょ']
+  ];
+
+  colPage = function () {
+    const { s, n } = colCtx, cs = colCards(s, n), N = cutsOf(s).length, g = s % 3;
+    const kat = s >= 3;
+    const sub = SUBB[g] ? cv(s, SUBB[g][n]) : '';
+    const saludo = n ? '¡Nueva columna desbloqueada!' : s ? '¡Empezamos una etapa nueva!' : '¡Empecemos con tu primera columna!';
+    let html = `<div class="mc"><div class="mcl">${cabra(n ? 'feliz' : 'ok')}</div><div class="bub">${saludo}<br><b>${colName(s, n)}</b> · columna ${ROWR[g][n]} · ${n + 1} de ${N}${sub ? `<br><span class="mut">${sub}</span>` : ''}</div></div>`;
+    if (s === 0 && n === 0)
+      html += `<div class="pan p-kj"><h4>行 = columna</h4><p>行 (<i>gyou</i>) significa «columna». Así se llama cada grupo: か行 es la columna de か き く け こ. Cuando veas 行, piensa «columna».</p></div>`;
+    if (!n && LESB[s]) html += `<div class="pan p-kj"><h4>${STAGES[s].n}</h4>${LESB[s]}</div>`;
+    html += `<div class="cgrid" style="--n:${Math.min(cs.length, 5)}">` +
+      cs.map((c, i) => `<div class="ccell" id="cc${i}"><span class="cj">${c.b}</span><span class="cr">${f1(c.a)}</span></div>`).join('') + `</div>`;
+    const tip = TIPS[g][n];
+    if (tip) {
+      const txt = kat ? (tip.k === null ? '' : cv(s, tip.k === undefined ? tip.h : tip.k)) : tip.h;
+      if (txt) html += `<div class="pan p-hi"><h4>Ojo</h4><p>${txt}</p></div>`;
+    }
+    html += `<div class="row"><button onclick="colPlay()">🔊 Escuchar otra vez</button></div><p class="mut">Mira y escucha cada sonido. Después te lo preguntaré en las tarjetas.</p>`;
+    return html;
+  };
 })();
